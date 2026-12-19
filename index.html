@@ -3,31 +3,368 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trii — Invierte fácil</title>
+  <title>trii | La app que está llevando a Latinoamérica a invertir</title>
+  <meta name="description" content="Invierte en acciones locales y de EE.UU., fondos y depósitos a plazo desde una sola app. trii opera en Colombia, Perú y Chile.">
+  <meta name="theme-color" content="#191919">
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="seda/seda.css">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'><path d='M31.9974 37.1452C29.5498 37.1372 27.1861 36.2526 25.334 34.652C23.4821 33.0514 22.2643 30.8403 21.9013 28.4191C23.9683 30.4449 26.7512 31.5725 29.6448 31.5566H31.3112V28.223H29.6448C27.7824 28.2344 25.9773 27.5781 24.5568 26.3731C23.1361 25.168 22.1942 23.4939 21.9013 21.6538C23.4339 22.8303 25.3117 23.4679 27.2434 23.4678H28.9098V20.1342H27.2434C25.8006 20.1342 24.4169 19.5609 23.3967 18.5404C22.3765 17.5199 21.8034 16.1358 21.8034 14.6926V13.0259H18.4706V14.6926C18.4578 16.1403 17.8737 17.5243 16.8457 18.5434C15.8178 19.5625 14.4289 20.1342 12.9816 20.1342H11.3152V23.4678H12.9816C14.9133 23.4679 16.7911 22.8303 18.3236 21.6538C18.0308 23.4939 17.0887 25.168 15.6682 26.3731C14.2477 27.5781 12.4426 28.2344 10.5801 28.223H8.96276V31.5566H10.5801C13.4738 31.5725 16.2567 30.4449 18.3236 28.4191C17.9702 30.8444 16.7552 33.0614 14.9011 34.6638C13.0471 36.2664 10.6779 37.1472 8.22762 37.1452H6.56128V40.4788H8.22762C10.168 40.4768 12.0857 40.0604 13.8522 39.2572C15.6187 38.454 17.1933 37.2827 18.4706 35.8215V54.5484H21.8034V35.8215C23.069 37.2839 24.6345 38.4566 26.3935 39.2602C28.1524 40.0639 30.0636 40.4794 31.9974 40.4788H33.6637V37.1452H31.9974Z' fill='%2302FB7E' transform='translate(-6,0) scale(0.55)'/></svg>">
 </head>
 <body>
+  <div id="seda-background" aria-hidden="true">
+    <span class="seda-fade"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="navbar">
+        <a href="#inicio" class="navbar-logo" aria-label="trii, inicio">
+          <img src="assets/trii-logo.svg" alt="trii" width="59" height="28">
+        </a>
+        <nav class="navbar-links" aria-label="Navegación principal">
+          <a href="#productos">Productos</a>
+          <a href="#crecimiento">Crecimiento</a>
+          <a href="#equipo">Equipo</a>
+          <a href="#inversionistas">Inversionistas</a>
+        </nav>
+        <a href="https://web.trii.co/" class="btn">Iniciar sesión</a>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <div class="logo">
-      <svg width="129" height="62" viewBox="0 0 129 62" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M64.7358 28.8113H52.8264V42.3907C52.8264 46.6067 55.0319 48.2245 57.7764 48.2245C60.5209 48.2245 62.1873 47.293 64.0496 46.1165L66.7451 51.558C63.9417 53.5237 60.6115 54.5999 57.1883 54.6465C50.1309 54.6465 45.9651 50.8227 45.9651 42.5378V28.8113H39.7407V22.6345H45.9651V13.173H52.8264V22.6345H64.7358V28.8113Z" fill="white"/>
-        <path d="M92.4271 22.6833L90.8097 29.4484C89.1974 28.7009 87.4408 28.316 85.6638 28.321C81.3019 28.321 78.2142 31.3604 78.2142 36.6549V53.8129H71.4509V22.6343H78.1652V26.1639C80.2236 23.1735 83.4093 21.8009 87.232 21.8009C89.0042 21.7603 90.7677 22.0598 92.4271 22.6833Z" fill="white"/>
-        <path d="M105.954 11.85C105.834 13.0342 105.278 14.1316 104.396 14.9296C103.513 15.7277 102.365 16.1695 101.175 16.1695C99.9854 16.1695 98.8378 15.7277 97.9549 14.9296C97.0721 14.1316 96.5169 13.0342 96.3969 11.85C96.329 11.1816 96.4022 10.5065 96.6114 9.86816C96.8208 9.22983 97.1615 8.64249 97.6118 8.14411C98.0622 7.64572 98.612 7.24722 99.2258 6.97462C99.8395 6.70189 100.504 6.56104 101.175 6.56104C101.847 6.56104 102.511 6.70189 103.125 6.97462C103.739 7.24722 104.288 7.64572 104.739 8.14411C105.189 8.64249 105.53 9.22983 105.739 9.86816C105.948 10.5065 106.021 11.1816 105.954 11.85ZM104.581 53.8137H97.7691V22.6351H104.581V53.8137Z" fill="white"/>
-        <path d="M121.833 11.85C121.713 13.0342 121.158 14.1316 120.275 14.9296C119.392 15.7277 118.244 16.1695 117.054 16.1695C115.864 16.1695 114.717 15.7277 113.834 14.9296C112.951 14.1316 112.396 13.0342 112.276 11.85C112.208 11.1816 112.281 10.5065 112.491 9.86816C112.7 9.22983 113.041 8.64249 113.491 8.14411C113.941 7.64572 114.491 7.24722 115.105 6.97462C115.719 6.70189 116.383 6.56104 117.054 6.56104C117.726 6.56104 118.39 6.70189 119.004 6.97462C119.618 7.24722 120.168 7.64572 120.618 8.14411C121.068 8.64249 121.409 9.22983 121.618 9.86816C121.827 10.5065 121.901 11.1816 121.833 11.85ZM120.461 53.8137H113.648V22.6351H120.461V53.8137Z" fill="white"/>
-        <path d="M31.9974 37.1452C29.5498 37.1372 27.1861 36.2526 25.334 34.652C23.4821 33.0514 22.2643 30.8403 21.9013 28.4191C23.9683 30.4449 26.7512 31.5725 29.6448 31.5566H31.3112V28.223H29.6448C27.7824 28.2344 25.9773 27.5781 24.5568 26.3731C23.1361 25.168 22.1942 23.4939 21.9013 21.6538C23.4339 22.8303 25.3117 23.4679 27.2434 23.4678H28.9098V20.1342H27.2434C25.8006 20.1342 24.4169 19.5609 23.3967 18.5404C22.3765 17.5199 21.8034 16.1358 21.8034 14.6926V13.0259H18.4706V14.6926C18.4578 16.1403 17.8737 17.5243 16.8457 18.5434C15.8178 19.5625 14.4289 20.1342 12.9816 20.1342H11.3152V23.4678H12.9816C14.9133 23.4679 16.7911 22.8303 18.3236 21.6538C18.0308 23.4939 17.0887 25.168 15.6682 26.3731C14.2477 27.5781 12.4426 28.2344 10.5801 28.223H8.96276V31.5566H10.5801C13.4738 31.5725 16.2567 30.4449 18.3236 28.4191C17.9702 30.8444 16.7552 33.0614 14.9011 34.6638C13.0471 36.2664 10.6779 37.1472 8.22762 37.1452H6.56128V40.4788H8.22762C10.168 40.4768 12.0857 40.0604 13.8522 39.2572C15.6187 38.454 17.1933 37.2827 18.4706 35.8215V54.5484H21.8034V35.8215C23.069 37.2839 24.6345 38.4566 26.3935 39.2602C28.1524 40.0639 30.0636 40.4794 31.9974 40.4788H33.6637V37.1452H31.9974Z" fill="#02FB7E"/>
-      </svg>
-    </div>
+    <!-- HERO -->
+    <section id="inicio" class="section hero">
+      <div class="wrap hero-stack">
+        <div class="hero-grid">
+          <h1 class="hero-title">La app que está llevando a Latinoamérica a <span class="accent">invertir.</span></h1>
+          <div class="hero-countries">
+            <span id="hero-pais" class="eyebrow eyebrow-muted">Empieza ahora</span>
+            <div role="group" aria-labelledby="hero-pais" class="country-list">
+              <a href="https://trii.co/" class="pill country-pill" aria-label="Invertir en Colombia, ir a trii.co">
+                <span class="flag flag-co" aria-hidden="true"></span>
+                <span class="pill-label">Colombia</span>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+              </a>
+              <a href="https://trii.pe/" class="pill country-pill" aria-label="Invertir en Perú, ir a trii.pe">
+                <span class="flag flag-pe" aria-hidden="true"></span>
+                <span class="pill-label">Perú</span>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+              </a>
+              <a href="https://trii.cl/" class="pill country-pill" aria-label="Invertir en Chile, ir a trii.cl">
+                <span class="flag flag-cl" aria-hidden="true"></span>
+                <span class="pill-label">Chile</span>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
 
-    <nav class="countries">
-      <a href="https://trii.cl" class="country-btn">🇨🇱 Chile</a>
-      <a href="https://trii.pe" class="country-btn">🇵🇪 Perú</a>
-      <a href="https://trii.co" class="country-btn">🇨🇴 Colombia</a>
-    </nav>
+        <div class="kpis card" data-reveal>
+          <div class="kpi reveal-item">
+            <p class="label">Registros</p>
+            <p class="kpi-value"><span class="kpi-number">+900.000</span></p>
+          </div>
+          <div class="kpi reveal-item">
+            <p class="label">Broker por operaciones</p>
+            <p class="kpi-value"><span class="kpi-number green">#1</span><span class="kpi-note">en Colombia y Perú</span></p>
+          </div>
+          <div class="kpi reveal-item">
+            <p class="label">Satisfacción (CSAT)</p>
+            <p class="kpi-value"><span class="kpi-number">95</span><span class="kpi-note">en Colombia</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="hero">
-      <img src="hero.png" alt="Carrito de compras con alcancía y bolsa de dinero" width="680" height="680">
-    </div>
+    <!-- PRODUCTOS -->
+    <section id="productos" class="section section-rule">
+      <div class="wrap">
+        <p class="eyebrow">Plataforma</p>
+        <h2 class="h2">Todo para invertir, en una sola app</h2>
+        <p class="lead">Un portafolio completo desde el celular, con la comisión más baja del mercado y triipro para quienes quieren ir al siguiente nivel.</p>
+
+        <div class="grid-4 products" data-reveal>
+          <article class="card product reveal-item">
+            <img src="assets/products/acciones-locales.webp" alt="Portafolio en la app de trii" width="700" height="700" loading="lazy">
+            <div class="product-body">
+              <h3>Acciones locales</h3>
+              <p>Bolsa de Colombia, Bolsa de Valores de Lima y bolsa chilena.</p>
+              <p class="product-tag">CO · PE · CL</p>
+            </div>
+          </article>
+          <article class="card product reveal-item">
+            <img src="assets/products/acciones-eeuu.webp" alt="Acción de EE.UU. en la app de trii" width="700" height="700" loading="lazy">
+            <div class="product-body">
+              <h3>Acciones de EE.UU.</h3>
+              <p>Miles de acciones y ETFs de Wall Street, en dólares.</p>
+              <p class="product-tag">CO · CL <span class="muted">· PE próximamente</span></p>
+            </div>
+          </article>
+          <article class="card product reveal-item">
+            <img src="assets/products/fondos.webp" alt="Fondos de inversión en la app de trii" width="800" height="800" loading="lazy">
+            <div class="product-body">
+              <h3>Fondos de inversión</h3>
+              <p>Liquidez, renta fija, acciones globales e inmobiliarios.</p>
+              <p class="product-tag">CO · PE · CL</p>
+            </div>
+          </article>
+          <article class="card product reveal-item">
+            <img src="assets/products/depositos.webp" alt="CDT en la app de trii" width="800" height="800" loading="lazy">
+            <div class="product-body">
+              <h3>Depósitos a plazo</h3>
+              <p>CDTs 100% digitales con Mibanco y Tuya.</p>
+              <p class="product-tag">CO</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="triipro">
+          <span class="triipro-text">
+            <strong>triipro</strong>
+            <span>Lleva tus inversiones al siguiente nivel: menores comisiones y herramientas profesionales, en los tres países.</span>
+          </span>
+          <div class="triipro-menu">
+            <button type="button" class="triipro-btn" aria-expanded="false" aria-controls="triipro-pop" aria-haspopup="true">
+              Conoce triipro
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+            </button>
+            <div id="triipro-pop" class="triipro-pop" role="dialog" aria-label="Elige tu país para conocer triipro" hidden>
+              <div class="triipro-pop-head">
+                <span class="label">¿Desde dónde inviertes?</span>
+                <button type="button" class="triipro-close" aria-label="Cerrar">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
+              <a href="https://trii.co/triipro" class="pill pop-pill">
+                <span class="flag flag-sm flag-co" aria-hidden="true"></span>
+                <span class="pill-label">Colombia</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+              </a>
+              <a href="https://trii.pe/triipro" class="pill pop-pill">
+                <span class="flag flag-sm flag-pe" aria-hidden="true"></span>
+                <span class="pill-label">Perú</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+              </a>
+              <a href="https://trii.cl/triipro" class="pill pop-pill">
+                <span class="flag flag-sm flag-cl" aria-hidden="true"></span>
+                <span class="pill-label">Chile</span>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRECIMIENTO -->
+    <section id="crecimiento" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Crecimiento de usuarios</p>
+        <h2 class="h2">De 4 registros a ~900.000</h2>
+        <p class="lead">Usuarios registrados acumulados, mes a mes desde abril de 2020.</p>
+
+        <div class="card chart-card pad">
+          <div class="chart" data-reveal>
+            <div class="chart-y" style="bottom: 0%"><span>0</span></div>
+            <div class="chart-y" style="bottom: 25%"><span>250K</span></div>
+            <div class="chart-y" style="bottom: 50%"><span>500K</span></div>
+            <div class="chart-y" style="bottom: 75%"><span>750K</span></div>
+            <div class="chart-y" style="bottom: 100%"><span>1M</span></div>
+            <svg class="chart-svg" role="img" aria-label="Gráfico de usuarios registrados acumulados, de 4 en abril de 2020 a 860.971 en noviembre de 2026" viewBox="0 0 1000 320" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="chart-area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#02FB7E" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#02FB7E" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="chart-area" fill="url(#chart-area)"/>
+              <path class="chart-line" fill="none" stroke="#02FB7E" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <div class="chart-dot"></div>
+            <div class="chart-x"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSICIÓN DE MERCADO + CSAT -->
+    <section class="section section-tight-top">
+      <div class="wrap grid-2">
+        <div class="col">
+          <p class="eyebrow">Posición de mercado</p>
+          <h2 class="h2 h2-sm">Broker #1</h2>
+          <p class="sub">Por número de operaciones en Colombia y Perú.</p>
+          <div class="card pad ranking">
+            <div>
+              <p class="label country-label"><span class="flag flag-xs flag-co" aria-hidden="true"></span>Colombia</p>
+              <table>
+                <thead><tr><th scope="col">Broker</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead>
+                <tbody>
+                  <tr class="is-trii"><td>trii</td><td>#1</td><td>#1</td></tr>
+                  <tr><td>LarrainVial</td><td>#2</td><td>#2</td></tr>
+                  <tr><td>BTG Pactual</td><td>#3</td><td>#3</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <p class="label country-label"><span class="flag flag-xs flag-pe" aria-hidden="true"></span>Perú</p>
+              <table>
+                <thead><tr><th scope="col">Broker</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead>
+                <tbody>
+                  <tr class="is-trii"><td>trii <span class="rank-note">↑ desde #4</span></td><td>#4</td><td>#1</td></tr>
+                  <tr><td>Credicorp Capital</td><td>#1</td><td>#2</td></tr>
+                  <tr><td>LarrainVial</td><td>#2</td><td>#3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <p class="eyebrow">Satisfacción del cliente</p>
+          <h2 class="h2 h2-sm">Soporte de clase mundial</h2>
+          <p class="sub">CSAT por país de operación, Q2 2026.</p>
+          <div class="card pad csat" data-reveal>
+            <div class="csat-row" data-score="95">
+              <div class="csat-head">
+                <p class="label country-label"><span class="flag flag-xs flag-co" aria-hidden="true"></span>Colombia</p>
+                <p class="csat-score"><span class="csat-value">95</span><span class="csat-unit">CSAT</span></p>
+              </div>
+              <div class="csat-bar" role="img" aria-label="CSAT Colombia: 95 de 100"><div class="csat-fill" style="--w: 95%"></div></div>
+            </div>
+            <div class="csat-row" data-score="92.4">
+              <div class="csat-head">
+                <p class="label country-label"><span class="flag flag-xs flag-pe" aria-hidden="true"></span>Perú</p>
+                <p class="csat-score"><span class="csat-value">92,4</span><span class="csat-unit">CSAT</span></p>
+              </div>
+              <div class="csat-bar" role="img" aria-label="CSAT Perú: 92,4 de 100"><div class="csat-fill" style="--w: 92.4%"></div></div>
+            </div>
+            <div class="csat-row" data-score="90">
+              <div class="csat-head">
+                <p class="label country-label"><span class="flag flag-xs flag-cl" aria-hidden="true"></span>Chile</p>
+                <p class="csat-score"><span class="csat-value">90</span><span class="csat-unit">CSAT</span></p>
+              </div>
+              <div class="csat-bar" role="img" aria-label="CSAT Chile: 90 de 100"><div class="csat-fill" style="--w: 90%"></div></div>
+            </div>
+            <p class="csat-scale"><span>0</span><span>ESCALA 0–100</span><span>100</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGULACIÓN -->
+    <section class="section section-flush-top">
+      <div class="wrap">
+        <div class="card pad regulated">
+          <div class="regulated-intro">
+            <img src="assets/partners/regulacion.webp" alt="" width="80" height="80" loading="lazy">
+            <div>
+              <p class="eyebrow">Regulación</p>
+              <h2 class="h2 h2-xs">Trabajamos con entidades reguladas</h2>
+              <span class="sub">Operamos con comisionistas de bolsa supervisados por la autoridad de cada país.</span>
+            </div>
+          </div>
+          <div class="partners">
+            <figure>
+              <div class="partner-logo"><img src="assets/partners/acciones-y-valores.webp" alt="Acciones y Valores" width="600" height="163" loading="lazy"></div>
+              <figcaption><span class="partner-country">Colombia</span><span>Supervisada por la SFC</span></figcaption>
+            </figure>
+            <figure>
+              <div class="partner-logo"><img src="assets/partners/kallpa.webp" alt="Kallpa Securities" width="268" height="300" loading="lazy"></div>
+              <figcaption><span class="partner-country">Perú</span><span>Supervisada por la SMV</span></figcaption>
+            </figure>
+            <figure>
+              <div class="partner-logo partner-logo-blue"><img src="assets/partners/vector-capital.webp" alt="Vector Capital" width="200" height="200" loading="lazy"></div>
+              <figcaption><span class="partner-country">Chile</span><span>Regulada por la CMF</span></figcaption>
+            </figure>
+            <figure>
+              <div class="partner-logo"><img src="assets/partners/alpaca.webp" alt="Alpaca Securities" width="420" height="120" loading="lazy"></div>
+              <figcaption><span class="partner-country">EE.UU.</span><span>Supervisada por FINRA y la SEC</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo" class="section section-rule">
+      <div class="wrap">
+        <p class="eyebrow">El equipo</p>
+        <h2 class="h2">Quiénes construyen trii</h2>
+        <div class="grid-4 team">
+          <div class="card member"><div class="avatar" aria-hidden="true">DT</div><div><span class="member-name">Diego Torres</span><span class="member-role">CEO y cofundador</span></div></div>
+          <div class="card member"><div class="avatar" aria-hidden="true">CG</div><div><span class="member-name">Carlos Guayara</span><span class="member-role">Alianzas y cofundador</span></div></div>
+          <div class="card member"><div class="avatar" aria-hidden="true">EP</div><div><span class="member-name">Esteban Peñaloza</span><span class="member-role">CFO y cofundador</span></div></div>
+          <div class="card member"><div class="avatar" aria-hidden="true">FO</div><div><span class="member-name">Felipe Ordoñez</span><span class="member-role">CTO</span></div></div>
+          <div class="card member"><div class="avatar" aria-hidden="true">FG</div><div><span class="member-name">Federico González</span><span class="member-role">COO</span></div></div>
+          <div class="card member"><div class="avatar" aria-hidden="true">FM</div><div><span class="member-name">Felipe Moyano</span><span class="member-role">Head of Tech</span></div></div>
+          <div class="card member"><div class="avatar" aria-hidden="true">JP</div><div><span class="member-name">Juanita Piraban</span><span class="member-role">Head of Growth</span></div></div>
+          <div class="card member"><div class="avatar" aria-hidden="true">EL</div><div><span class="member-name">Edisson Lopez</span><span class="member-role">Head of Branding</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVERSIONISTAS -->
+    <section id="inversionistas" class="section section-rule">
+      <div class="wrap">
+        <p class="eyebrow">Nos respaldan</p>
+        <h2 class="h2">Inversionistas actuales</h2>
+        <div class="marquee">
+          <div class="marquee-track">
+            <div class="investor"><div class="investor-logo"><img src="assets/investors/y-combinator.webp" alt="Y Combinator" width="400" height="150" style="width: 78%; height: 78%" loading="lazy"></div><span>Y Combinator</span></div>
+            <div class="investor"><div class="investor-logo"><img src="assets/investors/global-capital-founders.webp" alt="Global Capital Founders" width="339" height="146" style="width: 62%; height: 62%" loading="lazy"></div><span>Global Capital Founders</span></div>
+            <div class="investor"><div class="investor-logo"><img src="assets/investors/harvard.webp" alt="Harvard University" width="400" height="150" style="width: 80%; height: 80%" loading="lazy"></div><span>Harvard University</span></div>
+            <div class="investor"><div class="investor-logo"><img src="assets/investors/bancolombia.webp" alt="Grupo Bancolombia" width="400" height="150" style="width: 80%; height: 80%" loading="lazy"></div><span>Grupo Bancolombia</span></div>
+            <div class="investor"><div class="investor-logo"><img src="assets/investors/l4.webp" alt="L4" width="142" height="142" style="width: 62%; height: 62%" loading="lazy"></div><span>L4</span></div>
+            <div class="investor"><div class="investor-logo"><img src="assets/investors/vaneck.webp" alt="VanEck" width="600" height="155" style="width: 72%; height: 72%" loading="lazy"></div><span>VanEck</span></div>
+            <div class="investor"><div class="investor-logo"><img src="assets/investors/xp.webp" alt="XP Investimentos" width="600" height="541" style="width: 58%; height: 58%" loading="lazy"></div><span>XP Investimentos</span></div>
+            <!-- Second copy so the loop scrolls without a seam -->
+            <div class="marquee-copy" aria-hidden="true">
+              <div class="investor"><div class="investor-logo"><img src="assets/investors/y-combinator.webp" alt="" width="400" height="150" style="width: 78%; height: 78%" loading="lazy"></div><span>Y Combinator</span></div>
+              <div class="investor"><div class="investor-logo"><img src="assets/investors/global-capital-founders.webp" alt="" width="339" height="146" style="width: 62%; height: 62%" loading="lazy"></div><span>Global Capital Founders</span></div>
+              <div class="investor"><div class="investor-logo"><img src="assets/investors/harvard.webp" alt="" width="400" height="150" style="width: 80%; height: 80%" loading="lazy"></div><span>Harvard University</span></div>
+              <div class="investor"><div class="investor-logo"><img src="assets/investors/bancolombia.webp" alt="" width="400" height="150" style="width: 80%; height: 80%" loading="lazy"></div><span>Grupo Bancolombia</span></div>
+              <div class="investor"><div class="investor-logo"><img src="assets/investors/l4.webp" alt="" width="142" height="142" style="width: 62%; height: 62%" loading="lazy"></div><span>L4</span></div>
+              <div class="investor"><div class="investor-logo"><img src="assets/investors/vaneck.webp" alt="" width="600" height="155" style="width: 72%; height: 72%" loading="lazy"></div><span>VanEck</span></div>
+              <div class="investor"><div class="investor-logo"><img src="assets/investors/xp.webp" alt="" width="600" height="541" style="width: 58%; height: 58%" loading="lazy"></div><span>XP Investimentos</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="press">
+          <span class="label">En los medios</span>
+          <img src="assets/press/forbes-colombia.webp" alt="Forbes Colombia" width="312" height="176" loading="lazy">
+          <img src="assets/press/bloomberg-linea.webp" alt="Bloomberg Línea" width="312" height="176" loading="lazy">
+          <img src="assets/press/la-republica.webp" alt="La República" width="312" height="176" loading="lazy">
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-stack">
+      <div class="footer-row">
+        <img src="assets/trii-logo.svg" alt="trii" width="59" height="28" class="footer-logo">
+        <nav aria-label="Sitios por país" class="footer-countries">
+          <a href="https://trii.co/">trii Colombia</a>
+          <a href="https://trii.pe/">trii Perú</a>
+          <a href="https://trii.cl/">trii Chile</a>
+        </nav>
+        <nav aria-label="Redes sociales" class="footer-social">
+          <a href="https://www.instagram.com/somostrii/" aria-label="Instagram"><img src="assets/social/instagram.svg" alt="" width="20" height="20"></a>
+          <a href="https://www.tiktok.com/@somostrii" aria-label="TikTok"><img src="assets/social/tiktok.svg" alt="" width="20" height="20"></a>
+          <a href="https://www.youtube.com/c/SomosTrii" aria-label="YouTube"><img src="assets/social/youtube.svg" alt="" width="20" height="20"></a>
+          <a href="https://www.linkedin.com/company/somostrii/" aria-label="LinkedIn"><img src="assets/social/linkedin.svg" alt="" width="20" height="20"></a>
+        </nav>
+      </div>
+      <span class="legal">© 2026 trii. Las inversiones tienen riesgo; rentabilidades pasadas no garantizan rentabilidades futuras. Registros y cuentas fondeadas a abril de 2026; ranking por número de operaciones a noviembre de 2025; CSAT Q2 2026.</span>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+  <script src="seda/seda-wave.js" defer></script>
+  <script src="seda/seda-background.js" defer></script>
 </body>
 </html>

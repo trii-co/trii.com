@@ -1,0 +1,54 @@
+/* Seda background: the satin wave fixed behind every page, drawn by js/seda-wave.js */
+#seda-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  /* Largest viewport height, so the canvas is not resized when the mobile URL bar hides */
+  height: 100lvh;
+  pointer-events: none;
+  /* Below all page content, above the body background */
+  z-index: -1;
+  overflow: hidden;
+  contain: strict;
+  /* How strongly the wave shows over the charcoal: 1 is the full brand kit look */
+  --seda-strength: 0.45;
+}
+
+/* Instant static fallback painted on first frame before WebGL mounts (or on Save-Data) */
+#seda-background:not(.seda-mounted)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--seda-strength);
+  background: linear-gradient(
+      160deg,
+      transparent 0%,
+      transparent 38%,
+      rgba(2, 251, 126, 0.35) 39%,
+      #0d4a2c 40%,
+      #082e1c 70%,
+      #0b2a1c 100%
+    ),
+    #191919;
+}
+
+/* The wave layer that SedaWave.mount() inserts */
+#seda-background > div {
+  opacity: var(--seda-strength);
+}
+
+/* Veil that fades the wave out under the navbar and at the bottom edge */
+.seda-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgb(25, 25, 25) 0%,
+    rgba(25, 25, 25, 0) 18%,
+    rgba(25, 25, 25, 0) 75%,
+    rgb(25, 25, 25) 100%
+  );
+}

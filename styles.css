@@ -2,7 +2,7 @@
 @font-face {
   font-family: 'DM Sans';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 900;
   font-display: swap;
   src: url(fonts/dm-sans-latin-ext.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -10,7 +10,7 @@
 @font-face {
   font-family: 'DM Sans';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 100 900;
   font-display: swap;
   src: url(fonts/dm-sans-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -23,9 +23,10 @@
   --surface: #1F1F1F;
   --line: #2A2A2A;
   --text: #FAFAFA;
-  --text-2: #CACACA;
-  --muted: #979797;
-  --muted-2: #8A8A8A;
+  --text-2: #E3E3E3;
+  --muted: #A3A3A3;
+  --muted-2: rgba(255, 255, 255, 0.5);
+  --footer-link: #979797;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -109,7 +110,7 @@ img {
 }
 
 .navbar-links a {
-  color: var(--text-2);
+  color: var(--text);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -128,7 +129,7 @@ img {
   border-radius: 6px;
   background: var(--green);
   color: var(--charcoal);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 14px;
   text-decoration: none;
   transition: background-color 0.2s ease;
@@ -168,53 +169,58 @@ img {
 
 .eyebrow {
   color: var(--green);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .eyebrow-muted {
   color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 0.14em;
 }
 
+/* Small uppercase labels, as in the country sites' tables */
 .label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted-2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .h2 {
-  margin-top: 10px;
-  font-size: 40px;
+  margin-top: 12px;
+  font-size: 48px;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .h2-sm {
-  font-size: 32px;
+  font-size: 36px;
+  line-height: 1.15;
 }
 
 .h2-xs {
   margin-top: 0;
   font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .lead {
-  margin-top: 12px;
+  margin-top: 16px;
   max-width: 720px;
+  font-size: 18px;
   color: var(--muted);
   line-height: 1.6;
 }
 
 .sub {
-  margin-top: 10px;
-  font-size: 15px;
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.55;
   color: var(--muted);
 }
 
@@ -337,11 +343,12 @@ img {
   align-items: end;
 }
 
+/* Country sites' display style (900, tight); capped below their 88px so the longer line fits its column */
 .hero-title {
-  font-size: 64px;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  font-weight: 700;
+  font-size: clamp(56px, calc(7.5vw - 12px), 76px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 900;
   animation: rise-in 0.9s var(--ease-out) both;
 }
 
@@ -393,7 +400,8 @@ img {
   min-height: 68px;
   padding: 0 24px;
   border-radius: 10px;
-  font-size: 19px;
+  font-size: 18px;
+  font-weight: 600;
   background: rgba(25, 25, 25, 0.55);
 }
 
@@ -420,12 +428,13 @@ img {
 
 .kpi-number {
   font-size: 44px;
-  font-weight: 500;
-  line-height: 1.5;
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .kpi-note {
+  font-size: 17px;
   color: var(--muted);
 }
 
@@ -466,23 +475,27 @@ img {
 }
 
 .product h3 {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .product-body > p {
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--muted);
 }
 
 .product-body > .product-tag {
   margin-top: auto;
   padding-top: 8px;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--green);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* triipro banner */
@@ -501,6 +514,8 @@ img {
 }
 
 .triipro-text {
+  flex: 1 1 0;
+  min-width: 260px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -512,7 +527,7 @@ img {
 }
 
 .triipro-text span {
-  font-size: 15px;
+  font-size: 16px;
   color: rgba(25, 25, 25, 0.8);
 }
 
@@ -531,8 +546,8 @@ img {
   background: var(--charcoal);
   color: #FFFFFF;
   font: inherit;
-  font-weight: 500;
-  font-size: 15px;
+  font-weight: 600;
+  font-size: 16px;
   cursor: pointer;
 }
 
@@ -597,7 +612,8 @@ img {
   min-height: 48px;
   padding: 0 14px;
   border-radius: 8px;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 /* Growth chart */
@@ -623,7 +639,7 @@ img {
   position: absolute;
   left: -48px;
   top: -9px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted-2);
 }
 
@@ -667,7 +683,7 @@ img {
   position: absolute;
   bottom: -28px;
   transform: translateX(-50%);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -684,15 +700,16 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--muted);
-  letter-spacing: 0.18em;
+  color: var(--text-2);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .ranking table {
   width: 100%;
   margin-top: 12px;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .ranking tr {
@@ -707,11 +724,11 @@ img {
 .ranking th {
   padding: 8px 0;
   text-align: right;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted-2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .ranking td {
@@ -733,13 +750,13 @@ img {
 .ranking .is-trii td:first-child,
 .ranking .is-trii td:last-child {
   color: var(--green);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .rank-note {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--green);
-  font-weight: 400;
+  font-weight: 600;
 }
 
 /* CSAT */
@@ -764,8 +781,7 @@ img {
 }
 
 .csat .country-label {
-  font-size: 12px;
-  color: var(--text-2);
+  font-size: 13px;
 }
 
 .csat-score {
@@ -775,16 +791,16 @@ img {
 }
 
 .csat-value {
-  font-size: 32px;
-  font-weight: 500;
+  font-size: 34px;
+  font-weight: 700;
   line-height: 1;
   color: var(--green);
 }
 
 .csat-unit {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted-2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
 }
 
 .csat-bar {
@@ -808,9 +824,9 @@ img {
 .csat-scale {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted-2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
 }
 
 /* Regulation */
@@ -887,17 +903,17 @@ img {
   align-items: center;
   gap: 4px;
   text-align: center;
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 13px;
+  line-height: 1.4;
   color: var(--muted-2);
 }
 
 .partners .partner-country {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-2);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Team */
@@ -925,17 +941,17 @@ img {
   background: var(--charcoal);
   border: 1px solid var(--line);
   font-size: 30px;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--green);
 }
 
 .member-name {
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .member-role {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -992,11 +1008,11 @@ img {
 }
 
 .investor > span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -1046,7 +1062,7 @@ img {
 }
 
 .footer-countries a {
-  color: var(--text-2);
+  color: var(--footer-link);
   text-decoration: none;
   font-size: 14px;
 }
@@ -1074,7 +1090,8 @@ img {
 
 .legal {
   font-size: 12px;
-  color: var(--muted-2);
+  line-height: 1.5;
+  color: #8C8C8C;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1135,13 +1152,47 @@ img {
   }
 
   .hero-title {
-    font-size: 40px;
+    font-size: clamp(40px, 12vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
 
-  .h2,
-  .h2-sm,
+  .h2 {
+    font-size: 36px;
+  }
+
+  .h2-sm {
+    font-size: 28px;
+  }
+
   .h2-xs {
-    font-size: 30px;
+    font-size: 22px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .sub,
+  .kpi-note {
+    font-size: 15px;
+  }
+
+  .country-pill {
+    font-size: 16px;
+  }
+
+  .product h3 {
+    font-size: 16px;
+  }
+
+  .product-body > p,
+  .ranking table {
+    font-size: 14px;
+  }
+
+  .csat-value {
+    font-size: 24px;
   }
 
   .kpis {

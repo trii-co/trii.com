@@ -168,15 +168,11 @@ img {
 }
 
 .eyebrow {
-  color: var(--green);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-}
-
-.eyebrow-muted {
-  color: var(--muted);
 }
 
 /* Small uppercase labels, as in the country sites' tables */
@@ -189,7 +185,6 @@ img {
 }
 
 .h2 {
-  margin-top: 12px;
   font-size: 48px;
   font-weight: 700;
   line-height: 1.1;
